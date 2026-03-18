@@ -5,21 +5,26 @@ def safeExtGet(prop, fallback) {
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion safeExtGet('compileSdkVersion', 23)
-    buildToolsVersion safeExtGet('buildToolsVersion', "23.0.1")
-
+    // Usamos los valores del proyecto raíz (tu App nueva)
+    // Si no existen, usamos SDK 34/35 como base segura
+    compileSdkVersion safeExtGet('compileSdkVersion', 34)
+    
+    // Eliminamos buildToolsVersion manual, Gradle 8 lo maneja solo
+    
     defaultConfig {
-        minSdkVersion safeExtGet('minSdkVersion', 16)
-        targetSdkVersion safeExtGet('targetSdkVersion', 22)
+        minSdkVersion safeExtGet('minSdkVersion', 23) // Mínimo para RN moderno
+        targetSdkVersion safeExtGet('targetSdkVersion', 34)
         versionCode 1
         versionName "1.0"
-        ndk {
-            abiFilters "armeabi-v7a", "x86"
-        }
+        
+        // ELIMINA el bloque ndk { abiFilters ... } 
+        // Tu App nueva ya define las arquitecturas (arm64-v8a, etc.) 
+        // y este filtro viejo solo causará problemas de "Missing SO files"
     }
 }
 
 dependencies {
-    implementation "com.android.support:appcompat-v7:${safeExtGet('supportLibVersion', '23.0.0')}"
-    implementation "com.facebook.react:react-native:+"
+    // Usamos la implementación oficial para que herede la de la App
+    implementation "com.facebook.react:react-native:+" 
+    implementation "androidx.appcompat:appcompat:1.6.1"
 }
